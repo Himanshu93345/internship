@@ -1,0 +1,70 @@
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+struct Student {
+    int id;
+    char name[50];
+    int age;
+};
+
+void addStudent() {
+    Student s;
+    ofstream file("students.txt", ios::app);
+
+    cout << "Enter ID: ";
+    cin >> s.id;
+
+    cout << "Enter Name: ";
+    cin >> s.name;
+
+    cout << "Enter Age: ";
+    cin >> s.age;
+
+    file << s.id << " " << s.name << " " << s.age << endl;
+    file.close();
+
+    cout << "Student Added Successfully!\n";
+}
+
+void displayStudents() {
+    ifstream file("students.txt");
+    Student s;
+
+    while(file >> s.id >> s.name >> s.age) {
+        cout << "\nID: " << s.id;
+        cout << "\nName: " << s.name;
+        cout << "\nAge: " << s.age << endl;
+    }
+
+    file.close();
+}
+
+int main() {
+    int choice;
+
+    do {
+        cout << "\n===== Student Management System =====";
+        cout << "\n1. Add Student";
+        cout << "\n2. Display Students";
+        cout << "\n3. Exit";
+        cout << "\nEnter Choice: ";
+        cin >> choice;
+
+        switch(choice) {
+            case 1:
+                addStudent();
+                break;
+            case 2:
+                displayStudents();
+                break;
+            case 3:
+                cout << "Thank You!";
+                break;
+            default:
+                cout << "Invalid Choice!";
+        }
+    } while(choice != 3);
+
+    return 0;
+}
